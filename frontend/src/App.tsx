@@ -1,21 +1,14 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
-import HomePage from './features/home/HomePage'
+import {useEffect } from 'react'
 import { useUserStore } from './store/useUserStore'
-
-const ChatPage = lazy(() => import('./features/chat/ChatPage'))
-
-function useHashPath() {
-  const [path, setPath] = useState(() => window.location.hash.slice(1) || '/')
-  useEffect(() => {
-    const onChange = () => setPath(window.location.hash.slice(1) || '/')
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
-  return path
-}
+import { AppRouter } from './routes'
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
 
 export default function App() {
-  const path = useHashPath()
+  const queryClient = new QueryClient();
+
   const checkSession = useUserStore((state) => state.checkSession)
 
   useEffect(() => {
@@ -24,12 +17,9 @@ export default function App() {
     return () => controller.abort()
   }, [checkSession])
 
-  if (path.startsWith('/chat')) {
-    return (
-      <Suspense fallback={<div className="grid min-h-screen place-items-center bg-slate-950 text-slate-400">Loading chat…</div>}>
-        <ChatPage />
-      </Suspense>
-    )
-  }
-  return <HomePage />
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AppRouter />
+    </QueryClientProvider>
+  )
 }

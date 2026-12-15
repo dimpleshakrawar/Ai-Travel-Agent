@@ -1,16 +1,18 @@
 import AuthPage from "../auth/AuthPage";
 import plannedFeatures from "./data/mock";
+import { useNavigate } from 'react-router';
 
 export default function Home() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <span className="text-xl font-bold tracking-tight">TravelMate AI</span>
-        <a href="#/chat" className="rounded-lg border border-sky-300/40 px-4 py-2 text-sm font-medium text-sky-200 hover:bg-sky-300/10">
+        <a onClick={(e) => { e.preventDefault(); navigate('/chat'); }} className="rounded-lg border border-sky-300/40 px-4 py-2 text-sm font-medium text-sky-200 hover:bg-sky-300/10">
           Open chat preview
         </a>
       </header>
-      <main className="mx-auto max-w-6xl px-6 pb-20 pt-10 sm:pt-16">
+      <main className="mx-auto max-w-6xl px-6 pb-20 pt-10">
         <div className="grid items-start gap-12 lg:grid-cols-2">
         <div className="lg:pt-10">
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">

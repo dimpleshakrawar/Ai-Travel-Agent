@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google'
 import { validateForm, type AuthForm, type FieldErrors } from '../../auth'
 import Input from '../../components/Input'
 import { useUserStore } from '../../store/useUserStore'
