@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google'
 import { ApiError, logout, requestUser, validateForm, type AuthForm, type FieldErrors, type User } from './auth'
+
+const ChatPage = lazy(() => import('./features/chat/ChatPage'))
 
 const plannedFeatures = [
   { title: 'Travel assistant', description: 'Plan trips through a conversational interface.' },
@@ -195,11 +197,14 @@ function Authentication() {
   )
 }
 
-function App() {
+function Home() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="mx-auto max-w-6xl px-6 py-6">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <span className="text-xl font-bold tracking-tight">TravelMate AI</span>
+        <a href="#/chat" className="rounded-lg border border-sky-300/40 px-4 py-2 text-sm font-medium text-sky-200 hover:bg-sky-300/10">
+          Open chat preview
+        </a>
       </header>
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-10 sm:pt-16">
         <div className="grid items-start gap-12 lg:grid-cols-2">
@@ -231,6 +236,28 @@ function App() {
       </main>
     </div>
   )
+}
+
+function useHashPath() {
+  const [path, setPath] = useState(() => window.location.hash.slice(1) || '/')
+  useEffect(() => {
+    const onChange = () => setPath(window.location.hash.slice(1) || '/')
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return path
+}
+
+function App() {
+  const path = useHashPath()
+  if (path.startsWith('/chat')) {
+    return (
+      <Suspense fallback={<div className="grid min-h-screen place-items-center bg-slate-950 text-slate-400">Loading chat…</div>}>
+        <ChatPage />
+      </Suspense>
+    )
+  }
+  return <Home />
 }
 
 export default App
