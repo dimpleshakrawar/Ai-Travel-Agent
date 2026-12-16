@@ -1,5 +1,6 @@
 import type { FallbackProps } from 'react-error-boundary';
 import { isRouteErrorResponse, useRouteError } from 'react-router';
+import { ErrorPage } from './ErrorPage';
 // import { ErrorPage } from '@laerdal-medical/skills-react-ui/pages';
 
 type ErrorDetails = {
@@ -148,11 +149,11 @@ export const ErrorFallback = (props?: Partial<FallbackProps>) => {
 
   return (
     <div className="error-fallback-wrapper">
-      {/* <ErrorPage
-        title={"this is the title"}
-        textPart1={"Base message"}
-        textPart2={"Secondary message"}
-      /> */}
+    <ErrorPage
+      title={title}
+      textPart1={baseMessage}
+      textPart2={secondaryContent}
+    />
     </div>
   );
 };
