@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router';
 import { validateForm, type AuthForm, type FieldErrors } from '../../auth'
 import Input from '../../components/Input'
 import { useUserStore } from '../../store/useUserStore'
@@ -22,6 +23,8 @@ export default function AuthPage() {
   const [form, setForm] = useState<AuthForm>(emptyForm)
   const [fields, setFields] = useState<FieldErrors>({})
   const formRef = useRef<HTMLFormElement>(null)
+
+  const navigate = useNavigate()
 
   async function signIn(path: 'register' | 'login' | 'google', body: object) {
     setFields({})
@@ -81,7 +84,7 @@ export default function AuthPage() {
       {!checking && (user ? (
         <div className="mt-5">
           <p className="break-all text-slate-300">You are signed in as {user.email}.</p>
-          <a href="#/chat" className="mt-3 inline-block text-sm font-medium text-sky-300 underline underline-offset-4">Open your chat</a>
+          <a onClick={() => navigate('/chat')} className="mt-3 inline-block text-sm font-medium text-sky-300 underline underline-offset-4">Open your chat</a>
           <div><SignOut /></div>
         </div>
       ) : (
